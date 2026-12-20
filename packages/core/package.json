@@ -1,0 +1,34 @@
+{
+  "name": "@xrlp/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "seed": "tsx src/scripts/seed.ts",
+    "simulate": "tsx src/scripts/simulate.ts",
+    "serve": "tsx src/http/server.ts",
+    "e2e:devnet": "NODE_USE_ENV_PROXY=1 tsx scripts/devnet-e2e.ts",
+    "rehearse": "tsx scripts/rehearse.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.5",
+    "@xrlp/shared": "workspace:*",
+    "@xrlp/attest-signer": "workspace:*",
+    "@xrlp/verifier": "workspace:*",
+    "@xrlp/xrpl": "workspace:*",
+    "hono": "^4.13.13",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
